@@ -60,6 +60,7 @@ The `npm run dev:static` command runs all servers concurrently.
 
 ### Branding Updates
 - Updated to "KingdomWar IO" branding throughout the UI
+- Browser tab title shows "KingdomWar IO" (updated in all 35+ language files)
 - Version display shows "KingdomWar IO - Build with passion"
 - Removed experimental build notices
 
@@ -67,13 +68,22 @@ The `npm run dev:static` command runs all servers concurrently.
 - Extended game creation rate to 30 seconds in development mode (was 4 seconds)
 - Location: `src/core/configuration/DevConfig.ts` line 21
 
+### Footer Links Configuration
+- Footer links are now configurable via `resources/config/links.json`
+- Edit this file to set your own Privacy Policy, Terms of Service, Support, and Contact URLs
+- Changes take effect on page reload (no rebuild required)
+
+### Cosmetics Updates
+- All skins/patterns are now free (no role_group restrictions)
+- Cosmetics load locally in development mode from `static/cosmetics/cosmetics.json`
+- Pattern names normalized to match schema requirements
+
 ## Known Issues in Replit Environment
 
 1. **Webpack Build Memory**: Full webpack builds may exceed Replit memory limits. Using pre-built static files when possible.
 
 2. **External Services**: Some features depend on external services that aren't available in development:
-   - Cosmetics API (port 8787) - user cosmetics/privileges
-   - Authentication API - user login/profiles
+   - Authentication API - user login/profiles (cosmetics now load locally)
 
 ## Branding Guidelines
 
