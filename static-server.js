@@ -65,6 +65,14 @@ app.get("/api/cosmetics.json", (req, res) => {
   res.sendFile(path.join(__dirname, "static", "cosmetics", "cosmetics.json"));
 });
 
+app.get("/cosmetics/cosmetics.json", (req, res) => {
+  res.sendFile(path.join(__dirname, "static", "cosmetics", "cosmetics.json"));
+});
+
+app.get("/config/links.json", (req, res) => {
+  res.sendFile(path.join(__dirname, "static", "config", "links.json"));
+});
+
 app.get("/api/env", (req, res) => {
   res.json({ game_env: "dev" });
 });
