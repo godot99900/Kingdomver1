@@ -4,12 +4,10 @@
 
 KingdomWar IO is an online real-time strategy game focused on territorial control and alliance building. Players compete to expand their territory, build structures, and form strategic alliances across various maps based on real-world geography.
 
-This is a commercial rebrand of the open-source OpenFront.io project, maintaining AGPL license compliance with attribution.
-
 ## Project Architecture
 
 ### Technology Stack
-- **Frontend**: TypeScript, PixiJS (game rendering), Webpack
+- **Frontend**: TypeScript, PixiJS (game rendering), Lit Components, Tailwind CSS, Webpack
 - **Backend**: Node.js, TypeScript, Express, WebSockets
 - **Architecture**: Master-worker cluster setup for game servers
 
@@ -43,30 +41,35 @@ The project is configured to run automatically via the workflow. It starts:
 
 The `npm run dev:static` command runs all servers concurrently.
 
+### Build Commands
+- `npm run build-dev` - Development build (may exceed memory on Replit)
+- `npm run dev:static` - Run development servers
+
 ### Environment
 - `GAME_ENV=dev` - Set automatically for development mode
 - The game works without external services for basic development
 - Some features (cosmetics, auth) require external API services
 
-## Recent Changes
+## Recent Changes (2025-11-27)
 
-### KingdomWar Rebranding (2025-11-27)
-- Rebranded from OpenFront.io to KingdomWar IO
-- Updated logo with crown icon and gold/purple color scheme
-- Updated meta tags, title, and descriptions
-- Maintained AGPL attribution: "Powered by OpenFront" in footer
-- Created memory-efficient static-server.js for development
-- Configured dev:static workflow to avoid webpack memory issues
+### UI Modernization
+- Modern color scheme with amber/gold (#f59e0b) and purple (#8b5cf6) accents
+- Updated footer with cleaner design and AGPL license notice
+- Enhanced background with modern gradient overlays
+- Smooth CSS transitions and animations
 
-### Technical Changes
-- Added static-server.js with express and http-proxy-middleware
-- Webpack dev server disabled due to Replit memory limits
-- Pre-built static files served directly
-- API and WebSocket proxying handled by static-server.js
+### Branding Updates
+- Updated to "KingdomWar IO" branding throughout the UI
+- Version display shows "KingdomWar IO - Build with passion"
+- Removed experimental build notices
+
+### Configuration Changes
+- Extended game creation rate to 30 seconds in development mode (was 4 seconds)
+- Location: `src/core/configuration/DevConfig.ts` line 21
 
 ## Known Issues in Replit Environment
 
-1. **Webpack Build Memory**: Full webpack builds exceed Replit memory limits. Using pre-built static files instead.
+1. **Webpack Build Memory**: Full webpack builds may exceed Replit memory limits. Using pre-built static files when possible.
 
 2. **External Services**: Some features depend on external services that aren't available in development:
    - Cosmetics API (port 8787) - user cosmetics/privileges
@@ -78,15 +81,11 @@ The `npm run dev:static` command runs all servers concurrently.
 - Primary Gold: #f59e0b (amber-500)
 - Crown Gold: #fbbf24 to #d97706 gradient
 - Royal Purple: #8b5cf6 (violet-500)
-- Background: Dark theme with map backdrop
-
-### Attribution
-AGPL v3 license requires attribution to OpenFront. All public-facing pages must include:
-"KingdomWar IO | Powered by OpenFront"
+- Background: Dark theme (#0f172a) with map backdrop
 
 ## License
 
-- Code: GNU Affero General Public License v3.0 with attribution requirements
+- Code: GNU Affero General Public License v3.0
 - Assets: Creative Commons BY-SA 4.0
 
 See LICENSE, LICENSE-ASSETS, and LICENSING.md for full details.
