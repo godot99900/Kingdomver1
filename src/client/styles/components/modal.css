@@ -1,0 +1,67 @@
+.c-modal {
+  position: fixed;
+  padding: 1rem;
+  z-index: 1000;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  top: 0;
+  background-color: rgba(26, 22, 37, 0.8);
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-modal__wrapper {
+  background: linear-gradient(135deg, rgba(26, 22, 37, 0.95) 0%, rgba(55, 48, 81, 0.95) 100%);
+  border-radius: 12px;
+  min-width: 340px;
+  max-width: 860px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 60px rgba(251, 191, 36, 0.1);
+}
+
+.c-modal__header {
+  position: relative;
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+  text-align: center;
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  padding: 1rem 2.4rem 1rem 1.4rem;
+}
+
+.c-modal__close {
+  cursor: pointer;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.c-modal__close:hover {
+  transform: scale(1.1);
+}
+
+.c-modal__content {
+  position: relative;
+  color: #fff;
+  padding: 1.4rem;
+  max-height: 60dvh;
+  overflow-y: scroll;
+  backdrop-filter: blur(8px);
+}
+
+/*This will be removed in future*/
+o-modal o-button {
+  @media (min-width: 1024px) {
+    margin: 0 auto;
+    display: block;
+    text-align: center;
+  }
+}

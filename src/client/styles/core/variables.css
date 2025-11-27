@@ -1,0 +1,30 @@
+:root {
+  --theme: "light";
+  --breakPoint-tablet: 800px;
+  --breakPoint-Desktop: 1024px;
+  --blur-md: 4px;
+  --boxBackgroundColor: #1a1625cc;
+  --fontColor: #202020;
+  --fontColorLight: #fff;
+  --primaryColor: #f59e0b;
+  --primaryColorHover: #d97706;
+  --primaryColorDisabled: linear-gradient(
+    to right,
+    rgb(74, 74, 74),
+    rgb(61, 61, 61)
+  );
+  --secondaryColor: #7c3aed;
+  --secondaryColorHover: #6d28d9;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --primaryColorDark: #fbbf24;
+  --primaryColorHoverDark: #f59e0b;
+  --primaryColorDisabledDark: #4b5563;
+  --secondaryColorDark: #8b5cf6;
+  --secondaryColorHoverDark: #7c3aed;
+  --fontColorDark: #f3f4f6;
+  
+  --accentGold: #fbbf24;
+  --accentPurple: #8b5cf6;
+  --royalRed: #dc2626;
+}
