@@ -273,6 +273,7 @@
 
     <!-- Footer section -->
     <footer
+      id="main-footer"
       class="flex flex-col justify-center px-4 py-4 md:px-6 md:py-4 backdrop-blur-md"
       style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%); border-top: 1px solid rgba(251, 191, 36, 0.15)"
     >
@@ -283,7 +284,8 @@
           class="flex flex-col sm:flex-row gap-3 sm:gap-5 text-white/60 justify-center md:justify-start flex-shrink-0 text-sm"
         >
           <a
-            href="/privacy-policy.html"
+            id="footer-privacy-policy"
+            href="#"
             data-i18n="main.privacy_policy"
             class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
@@ -291,7 +293,8 @@
             Privacy Policy
           </a>
           <a
-            href="/terms-of-service.html"
+            id="footer-terms-of-service"
+            href="#"
             data-i18n="main.terms_of_service"
             class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
@@ -306,6 +309,7 @@
           class="flex flex-col sm:flex-row gap-3 sm:gap-5 text-white/60 justify-center md:justify-end flex-shrink-0 text-sm"
         >
           <a
+            id="footer-support"
             href="#"
             class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
@@ -313,6 +317,7 @@
             Support
           </a>
           <a
+            id="footer-contact"
             href="#"
             class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
@@ -324,10 +329,33 @@
       <!-- AGPL License Notice -->
       <div class="text-center text-white/40 text-xs mt-3 pt-3 border-t border-white/5">
         <span>Licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" class="text-amber-400/70 hover:text-amber-400 transition-colors">GNU AGPL v3.0</a></span>
-        <span class="mx-2">|</span>
-        <a href="https://github.com" target="_blank" class="text-white/50 hover:text-amber-400 transition-colors">Source Code</a>
       </div>
     </footer>
+    <script>
+      (async function loadFooterLinks() {
+        try {
+          const response = await fetch('/config/links.json');
+          if (!response.ok) return;
+          const config = await response.json();
+          const links = config.footer_links;
+          
+          if (links.privacy_policy?.url) {
+            document.getElementById('footer-privacy-policy').href = links.privacy_policy.url;
+          }
+          if (links.terms_of_service?.url) {
+            document.getElementById('footer-terms-of-service').href = links.terms_of_service.url;
+          }
+          if (links.support?.url) {
+            document.getElementById('footer-support').href = links.support.url;
+          }
+          if (links.contact?.url) {
+            document.getElementById('footer-contact').href = links.contact.url;
+          }
+        } catch (e) {
+          console.log('Footer links config not loaded');
+        }
+      })();
+    </script>
     <account-button></account-button>
     <!-- Game modals and overlays -->
     <single-player-modal></single-player-modal>

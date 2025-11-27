@@ -54,10 +54,23 @@ export async function handlePurchase(
 
 export async function fetchCosmetics(): Promise<Cosmetics | null> {
   try {
-    const response = await fetch(`${getApiBase()}/cosmetics.json`);
+    const apiBase = getApiBase();
+    let response: Response;
+    
+    try {
+      response = await fetch(`${apiBase}/cosmetics.json`);
+    } catch (e) {
+      console.log("External API unavailable, using local cosmetics");
+      response = await fetch('/cosmetics/cosmetics.json');
+    }
+    
     if (!response.ok) {
-      console.error(`HTTP error! status: ${response.status}`);
-      return null;
+      console.log("Primary cosmetics fetch failed, trying local fallback");
+      response = await fetch('/cosmetics/cosmetics.json');
+      if (!response.ok) {
+        console.error(`HTTP error! status: ${response.status}`);
+        return null;
+      }
     }
     const result = CosmeticsSchema.safeParse(await response.json());
     if (!result.success) {
