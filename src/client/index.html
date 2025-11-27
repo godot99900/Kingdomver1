@@ -60,6 +60,7 @@
         width: 100%;
         height: 100%;
         z-index: -1;
+        filter: brightness(0.85) saturate(1.1);
       }
 
       .bg-image::before {
@@ -67,15 +68,27 @@
         position: absolute;
         width: 100%;
         height: 100vh;
-        background: linear-gradient(135deg, rgba(26, 22, 37, 0.7) 0%, rgba(88, 28, 135, 0.4) 100%);
+        background: linear-gradient(
+          180deg, 
+          rgba(15, 23, 42, 0.85) 0%, 
+          rgba(15, 23, 42, 0.6) 30%,
+          rgba(88, 28, 135, 0.35) 70%,
+          rgba(15, 23, 42, 0.8) 100%
+        );
       }
 
       .dark .bg-image {
-        filter: brightness(0.4) saturate(0.4) contrast(1.2);
+        filter: brightness(0.35) saturate(0.5) contrast(1.15);
       }
 
       .dark .bg-image::before {
-        background: linear-gradient(135deg, rgba(26, 22, 37, 0.85) 0%, rgba(88, 28, 135, 0.5) 100%);
+        background: linear-gradient(
+          180deg, 
+          rgba(15, 23, 42, 0.92) 0%, 
+          rgba(15, 23, 42, 0.75) 30%,
+          rgba(88, 28, 135, 0.45) 70%,
+          rgba(15, 23, 42, 0.9) 100%
+        );
       }
 
       /* display:none if child has class parent-hidden since we can't use shadow DOM in Lit due to Tailwind */
@@ -260,19 +273,19 @@
 
     <!-- Footer section -->
     <footer
-      class="flex justify-center px-3 py-3 md:px-6 md:py-3 backdrop-blur-sm"
-      style="background: linear-gradient(180deg, #1a1625cc 0%, #1a1625ee 100%); border-top: 1px solid rgba(251, 191, 36, 0.2)"
+      class="flex flex-col justify-center px-4 py-4 md:px-6 md:py-4 backdrop-blur-md"
+      style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%); border-top: 1px solid rgba(251, 191, 36, 0.15)"
     >
       <div
-        class="flex flex-col md:flex-row flex-nowrap justify-between items-center gap-4 md:gap-0 w-full max-w-[860px] flex-1"
+        class="flex flex-col md:flex-row flex-nowrap justify-between items-center gap-3 md:gap-0 w-full max-w-[860px] flex-1 mx-auto"
       >
         <div
-          class="flex flex-col sm:flex-row gap-4 sm:gap-5 text-white/70 justify-center md:justify-start flex-shrink-0"
+          class="flex flex-col sm:flex-row gap-3 sm:gap-5 text-white/60 justify-center md:justify-start flex-shrink-0 text-sm"
         >
           <a
             href="/privacy-policy.html"
             data-i18n="main.privacy_policy"
-            class="text-white/70 hover:text-amber-400 transition-colors duration-300 ease-in-out whitespace-nowrap"
+            class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
           >
             Privacy Policy
@@ -280,33 +293,39 @@
           <a
             href="/terms-of-service.html"
             data-i18n="main.terms_of_service"
-            class="text-white/70 hover:text-amber-400 transition-colors duration-300 ease-in-out whitespace-nowrap"
+            class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
           >
             Terms of Service
           </a>
         </div>
-        <div class="flex justify-center text-white/60 flex-shrink-0 text-sm">
-          <span>KingdomWar IO | Powered by OpenFront</span>
+        <div class="flex justify-center text-white/50 flex-shrink-0 text-xs">
+          <span>KingdomWar IO</span>
         </div>
         <div
-          class="flex flex-col sm:flex-row gap-4 sm:gap-4 text-white/70 justify-center md:justify-end flex-shrink-0"
+          class="flex flex-col sm:flex-row gap-3 sm:gap-5 text-white/60 justify-center md:justify-end flex-shrink-0 text-sm"
         >
           <a
             href="#"
-            class="text-white/70 hover:text-amber-400 transition-colors duration-300 ease-in-out whitespace-nowrap"
+            class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
           >
             Support
           </a>
           <a
             href="#"
-            class="text-white/70 hover:text-amber-400 transition-colors duration-300 ease-in-out whitespace-nowrap"
+            class="text-white/60 hover:text-amber-400 transition-colors duration-200 whitespace-nowrap"
             target="_blank"
           >
             Contact
           </a>
         </div>
+      </div>
+      <!-- AGPL License Notice -->
+      <div class="text-center text-white/40 text-xs mt-3 pt-3 border-t border-white/5">
+        <span>Licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" class="text-amber-400/70 hover:text-amber-400 transition-colors">GNU AGPL v3.0</a></span>
+        <span class="mx-2">|</span>
+        <a href="https://github.com" target="_blank" class="text-white/50 hover:text-amber-400 transition-colors">Source Code</a>
       </div>
     </footer>
     <account-button></account-button>

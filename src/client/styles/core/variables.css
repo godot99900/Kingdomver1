@@ -2,29 +2,39 @@
   --theme: "light";
   --breakPoint-tablet: 800px;
   --breakPoint-Desktop: 1024px;
-  --blur-md: 4px;
-  --boxBackgroundColor: #1a1625cc;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+  --boxBackgroundColor: rgba(15, 23, 42, 0.85);
   --fontColor: #202020;
   --fontColorLight: #fff;
   --primaryColor: #f59e0b;
-  --primaryColorHover: #d97706;
+  --primaryColorHover: #fbbf24;
   --primaryColorDisabled: linear-gradient(
-    to right,
-    rgb(74, 74, 74),
-    rgb(61, 61, 61)
+    135deg,
+    rgba(75, 85, 99, 0.8) 0%,
+    rgba(55, 65, 81, 0.8) 100%
   );
-  --secondaryColor: #7c3aed;
-  --secondaryColorHover: #6d28d9;
+  --secondaryColor: #8b5cf6;
+  --secondaryColorHover: #a78bfa;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transitionFast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
   --primaryColorDark: #fbbf24;
-  --primaryColorHoverDark: #f59e0b;
+  --primaryColorHoverDark: #fcd34d;
   --primaryColorDisabledDark: #4b5563;
-  --secondaryColorDark: #8b5cf6;
-  --secondaryColorHoverDark: #7c3aed;
+  --secondaryColorDark: #a78bfa;
+  --secondaryColorHoverDark: #c4b5fd;
   --fontColorDark: #f3f4f6;
   
   --accentGold: #fbbf24;
   --accentPurple: #8b5cf6;
-  --royalRed: #dc2626;
+  --royalRed: #ef4444;
+  
+  --glassBg: rgba(15, 23, 42, 0.7);
+  --glassBorder: rgba(255, 255, 255, 0.1);
+  --glassGlow: rgba(251, 191, 36, 0.15);
+  --shadowSm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadowMd: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadowLg: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadowGlow: 0 0 20px var(--glassGlow);
 }
